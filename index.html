@@ -208,7 +208,7 @@ const split=src=>{const p=src.split(" · ");const w=p.filter(x=>/^with /.test(x)
 document.getElementById("lists").innerHTML=G.map(g=>{
  const its=I.filter(i=>i.t==g.t).sort((a,b)=>b.y-a.y);
  return `<section class="s" id="${g.id}"><h2 class="lab">${esc(g.h)}</h2><ol class="rows">${
-  its.map(i=>{const x=split(i.src);return `<li class="row" id="${i.k}"><a href="${esc(i.u)}" target="_blank" rel="noopener"><span><span class="t">${esc(i.title)}</span><span class="d">${esc(i.d)}${x.w?` <span class="w">(${esc(x.w)})</span>`:""}</span></span><span class="m">${esc(x.m)} →</span></a></li>`}).join("")
+  its.map(i=>{const x=split(i.src);return `<li class="row" id="${i.k}"><a href="${esc(i.u)}" target="_blank" rel="noopener"><span><span class="t">${esc(i.title)}</span><span class="d">${esc(i.d)}${x.w&&g.t!=="art"?` <span class="w">(${esc(x.w)})</span>`:""}</span></span><span class="m">${esc(x.m)} →</span></a></li>`}).join("")
  }</ol></section>`}).join("");
 }
 </script>
