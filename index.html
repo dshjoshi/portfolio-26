@@ -100,6 +100,13 @@ footer{max-width:1120px;margin:0 auto;padding:20px 64px 40px;font-size:12px;colo
 .lgi.solid{filter:brightness(0)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lgi.solid{filter:brightness(0) invert(1)}}
 :root[data-theme=dark] .lgi.solid{filter:brightness(0) invert(1)}
+
+#lists .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+#lists .row{border-top:1px solid var(--rule)}
+#lists .row:nth-child(-n+2){border-top:0}
+#lists .row a{flex-direction:column;justify-content:flex-start;gap:6px;height:100%}
+#lists .row .m{max-width:none;text-align:left;padding-top:0}
+@media(max-width:700px){#lists .rows{grid-template-columns:minmax(0,1fr)}#lists .row:nth-child(2){border-top:1px solid var(--rule)}}
 </style>
 </head>
 <body>
