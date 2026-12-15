@@ -52,6 +52,8 @@ ol.rows{list-style:none;margin:0;padding:0}
 .row a:hover .t,.row a:focus-visible .t{color:var(--blue)}
 .row a:hover .m,.row a:focus-visible .m{color:var(--blue)}
 .row a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.row .mi{font-size:12px;color:var(--faint);white-space:nowrap}
+.row a:hover .mi,.row a:focus-visible .mi{color:var(--blue)}
 .snip{display:block;width:100%;max-width:420px;height:auto;margin-top:12px;border:1px solid var(--rule);border-radius:8px}
 .row a:hover .snip{border-color:var(--blue)}
 #projects .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
@@ -208,7 +210,7 @@ const split=src=>{const p=src.split(" · ");const w=p.filter(x=>/^with /.test(x)
 document.getElementById("lists").innerHTML=G.map(g=>{
  const its=I.filter(i=>i.t==g.t).sort((a,b)=>b.y-a.y);
  return `<section class="s" id="${g.id}"><h2 class="lab">${esc(g.h)}</h2><ol class="rows">${
-  its.map(i=>{const x=split(i.src);return `<li class="row" id="${i.k}"><a href="${esc(i.u)}" target="_blank" rel="noopener"><span><span class="t">${esc(i.title)}</span><span class="d">${esc(i.d)}${x.w&&g.t!=="art"?` <span class="w">(${esc(x.w)})</span>`:""}</span></span><span class="m">${esc(x.m)} →</span></a></li>`}).join("")
+  its.map(i=>{const x=split(i.src);return `<li class="row" id="${i.k}"><a href="${esc(i.u)}" target="_blank" rel="noopener"><span><span class="t">${esc(i.title)}</span><span class="d">${esc(i.d)}${x.w&&g.t!=="art"?` <span class="w">(${esc(x.w)})</span>`:""}${g.t==="art"?` <span class="mi">${esc(x.m)} →</span>`:""}</span></span>${g.t==="art"?"":`<span class="m">${esc(x.m)} →</span>`}</a></li>`}).join("")
  }</ol></section>`}).join("");
 }
 </script>
